@@ -1,3 +1,25 @@
+class Ciclista {
+    constructor(nombre, apellidos, dorsal, fechaNacimiento, nacionalidad) {
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.dorsal = dorsal;
+        this.fechaNacimiento = fechaNacimiento;
+        this.nacionalidad = nacionalidad;
+    }
+
+    getNombreCompleto() {
+        return this.nombre + " - " + this.apellidos;
+    }
+
+    getDorsal() {
+        return this.dorsal;
+    }
+
+    getInformacionAdicional() {
+        return this.fechaNacimiento + ", " + this.nacionalidad;
+    }
+}
+
 class Equipo {
     constructor(nombre, codigoUCI, pais) {
         this.nombre = nombre;
@@ -7,6 +29,8 @@ class Equipo {
         this.director = null;
         this.categoria = null;
         this.paginaWeb = null;
+
+        this.alineacion = [];
     }
 
     rellenarAtributos(director, categoria, paginaWeb) {
@@ -48,10 +72,70 @@ class Equipo {
             console.error("No se encontró ninguna etiqueta <section> en el documento HTML");
         }
     }
+
+    async leerEquipo() {
+        try {
+            const respuesta = await fetch("js/lavuelta.json");
+            const datos = await respuesta.json();
+            
+            const equipoEncontrado = datos.equipos.find(eq => eq.codigo_uci === this.codigoUCI);
+
+            if (equipoEncontrado && equipoEncontrado.corredores) {
+                this.alinearCiclistas(equipoEncontrado.corredores);
+            } else {
+                console.error("No se encontró la plantilla de corredores para el equipo " + this.codigoUCI);
+            }
+        } catch (error) {
+            console.error("Error al leer el archivo JSON:", error);
+        }
+    }
+
+    alinearCiclistas(datosCiclistas) {
+        this.alineacion = [];
+        datosCiclistas.forEach(c => {
+            const ciclista = new Ciclista(
+                c.nombre,
+                c.apellidos,
+                c.dorsal,
+                c.fecha_nacimiento,
+                c.nacionalidad
+            );
+            this.alineacion.push(ciclista);
+        });
+
+        // Ordenar ascendentemente
+        this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
+    }
+
+    mostrarAlineacion() {
+        const main = document.querySelector("main");
+        if (!main) return;
+
+        const seccionAlineacion = document.createElement("section");
+        const tituloAlineacion = document.createElement("h3");
+        tituloAlineacion.textContent = "Alineación de corredores";
+        seccionAlineacion.appendChild(tituloAlineacion);
+
+        this.alineacion.forEach(ciclista => {
+            const articulo = document.createElement("article");
+
+            const h4 = document.createElement("h4");
+            h4.textContent = "Dorsal " + ciclista.getDorsal() + ": " + ciclista.getNombreCompleto();
+
+            const pInfo = document.createElement("p");
+            pInfo.textContent = "Nacimiento y país: " + ciclista.getInformacionAdicional();
+
+            articulo.appendChild(h4);
+            articulo.appendChild(pInfo);
+            seccionAlineacion.appendChild(articulo);
+        });
+
+        main.appendChild(seccionAlineacion);
+    }
 }
 
 const miEquipo = new Equipo("Bahrain Victorious", "TBV", "Baréin");
-miEquipo.rellenarAtributos("Pellizotti franco", "UCI WorldTeam", "https://www.lavuelta.es/es/equipo/TBV/bahrain-victorius");
+miEquipo.rellenarAtributos("Milan Eržen", "UCI WorldTeam", "https://www.lavuelta.es/es/equipo/TBV/bahrain-victorious");
 
 const nuevaSeccionEquipo = document.createElement("section");
 
@@ -67,3 +151,7 @@ if (encabezadoH2Equipo) {
 }
 
 miEquipo.getPaginaWeb();
+
+miEquipo.leerEquipo().then(() => {
+    miEquipo.mostrarAlineacion();
+});

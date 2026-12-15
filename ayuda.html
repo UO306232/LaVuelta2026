@@ -7,7 +7,7 @@
     <title>LaVuelta2026:Ayuda</title>
 
     <meta name="author" content="Diego Hevia Costales" />
-    <meta name="description" content="ayuda" />
+    <meta name="description" content="Documento ayuda del proyecto LaVuelta2026" />
    
     <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
@@ -15,23 +15,39 @@
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
 	<link rel="icon" type="image/x-icon" href="multimedia/favicon.ico" />
+	<script src="js/menu.js" defer></script>
+	<script src="js/buscador.js" defer></script>
 </head>
 
 <body>
    <!-- contenido de ayuda.html  -->
    <header>
 		<h1> <a href="index.html">La vuelta 2026</a> </h1>
+		<button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
 		<nav>
 			<a href="index.html" title="Página de inicio"> Inicio</a>
 			<a href="ciclista.html" title="Descripcion del ciclista"> Ciclista</a>
 			<a href="equipo.html" title="Descripcion del equipo"> Equipo</a>
 			<a href="etapa.html" title="Descripcion de la etapa"> Etapa</a>
 			<a href="meteorologia.html" title="Pronostico meteorologico"> Meteorología</a>
-			<a href="clasificaciones.html" title="Resumen de las clasificaciones"> Clasificaciones</a>
+			<a href="clasificaciones.php" title="Resumen de las clasificaciones"> Clasificaciones</a>
 			<a href="juegos.html" title="Juego"> Juegos</a>
 			<a href="ayuda.html" aria-current="page" title="Ayuda para el uso de la web"> Ayuda</a>
 		</nav>
    </header>
+   <!-- Herramientas -->
+   <div>
+       <search aria-label="Buscador">
+           <label for="busqueda">
+               <img src="multimedia/buscador.png" alt="icono lupa" />
+           </label>
+           <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+       </search>
+       <a href="php/admin.php" title="Acceder a la administración">
+           <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+           Admin
+       </a>
+   </div>
    <nav aria-label="migas">
 	<ol>
 		<li><a href="index.html">Inicio</a></li>
@@ -41,10 +57,14 @@
    </nav>
    <main>
 		<h2>Ayuda</h2>
-		<p>Esta sección proporciona información general sobre la estructura del sitio web "LaVuelta2026" y el propósito de cada uno de sus apartados.</p>
+		<p>Esta sección proporciona información general sobre la estructura del sitio web "LaVuelta2026" y el propósito de cada uno de sus apartados.
+			Para facilitar la navegación, el sitio web dispone de un menú adaptable que en dispositivos móviles se agrupa bajo un botón desplegable, 
+			así como un buscador interno situado bajo la cabecera que permite localizar y resaltar términos dentro de la página actual.
+		</p>
 		<section>
 			<h3>Inicio</h3>
-			<p>Página principal del proyecto que sirve como punto de acceso y presentación general de La Vuelta 2026.</p>
+			<p>Página principal del proyecto que sirve como punto de acceso y presentación general de La Vuelta 2026.
+			Incluye un carrusel de imágenes y una sección de noticias relacionadas con la Vuelta Ciclista a España 2026 y el equipo Bahrain Victorious.</p>
 		</section>
 		<section>
 			<h3>Ciclista</h3>
@@ -59,26 +79,22 @@
 		</section>
 		<section>
 			<h3>Etapa</h3>
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-			labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-			laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-			voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-			proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+			<p>Muestra información detallada de la etapa asignada de La Vuelta 2026, incluyendo el perfil de altimetría y un mapa dinámico con la 
+			representación del recorrido.</p>
 		</section>
 		<section>
 			<h3>Meteorología</h3>
-			<p>Ofrece información detallada de la ciudad de salida de la etapa, mostrando datos geográficos, demográficos y coordenadas</p>
+			<p>Ofrece información detallada de la ciudad de salida de la etapa, mostrando datos geográficos, demográficos, coordenadas y
+			la informacion meteorologica actual.</p>
 		</section>
 		<section>
 			<h3>Clasificaciones</h3>
-			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-			labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-			laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-			voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-			proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+			<p>Esta sección muestra las clasificaciones oficiales de La Vuelta 2026. Incluye la clasificación individual de cada etapa, 
+			la clasificación general individual acumulada y la clasificación general por equipos, calculadas a partir de los tiempos de los corredores,
+			teniendo en cuenta las bonificaciones, penalizaciones y abandonos.</p>
 		</section>
 		<section>
-			<h3>Juego</h3>
+			<h3>Juegos</h3>
 			<p>Incluye un formulario interactivo a modo de cuestionario con 10 preguntas para poner a prueba los conocimientos sobre la etapa.</p>
 		</section>
 	</main>

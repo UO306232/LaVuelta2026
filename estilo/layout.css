@@ -16,10 +16,11 @@ body {
     display: grid;
     grid-template-areas: 
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
 }
 
 /* Especificidad: 001 */
@@ -45,8 +46,8 @@ footer {
     padding: 1em 0;
 }
 
-/* Especificidad: 002 */
-header + nav[aria-label="migas"] {
+/* Especificidad: 012 */
+div:has(search) + nav[aria-label="migas"] {
     grid-area: migas;
 }
 
@@ -70,7 +71,7 @@ form fieldset > fieldset {
     gap: 0.3em;
 }
 
-/* Especificidad: 003 */
+/* Especificidad: 013 */
 form fieldset > button[type="submit"] {
     align-self: center;
     width: fit-content;
@@ -78,94 +79,160 @@ form fieldset > button[type="submit"] {
     margin-top: 1em;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(picture) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(video) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(article) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    justify-items: center;
-    align-items: center;
+    align-items: start;
     gap: 1em;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 003 */
 section:has(picture) > h3 {
     flex-basis: 100%;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 003 */
 section:has(picture) > picture {
     order: 1;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 003 */
 section:has(picture) > ul {
     list-style: none;
     order: 2;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 003 */
 section:has(article) > h3 {
     grid-column: 1 / -1;
+}
+
+/* Especificidad: 002 */
+header > button {
+    display: none;
+}
+
+/* Especificidad: 001 */
+img, video, audio, textarea, input, select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Especificidad: 001 */
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Especificidad: 001 */
+video {
+    width: 640px;
+    aspect-ratio: 4 / 3;
+}
+
+/* Especificidad: 001 */
+search {
+    display: flex;
+    align-items: center;
+    padding: 0.3em 0.6em;
+    margin: 0.5em 1em;
+    border: 1px solid black;
+}
+
+/* Especificidad: 012 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    justify-self: end;
+}
+
+/* Especificidad: 003 */
+main > section > div {
+    height: 500px;
+    width: 100%;
 }
 
 /* Media Queries para adaptabilidad */
 
 /* Tablets (1024px) */
 @media (max-width: 1024px) {
-    /* ADVERTENCIA: redefinicion de la propiedad con valor original row*/
-    header {
+    /* Especificidad: 001 */
+    header,
+    div:has(search) {
         flex-direction: column;
     }
 
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /* ADVERTENCIA: redefinicion de la propiedad con valor original none */
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
     header nav {
+        display: none; /* ADVERTENCIA: redefinicion de la propiedad con valor original flex */
+    }
+
+    /* Especificidad: 012 */
+    header nav.abierto {
         display: flex;
-        justify-content: space-around;
-        width: 100%;
-    }
-
-    section:has(article) {
-        grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr)*/
-    }
-
-    /* Ocultar las migas de pan en tablets*/
-    header + nav[aria-label="migas"] {
-        display: none;
-    }
-}
-
-/* Moviles (768ox)*/
-@media (max-width: 768px) {
-    header nav {
         flex-direction: column;
         align-items: center;
         gap: 0.5em;
+        width: 100%;
     }
 
+    /* Especificidad: 002 */
+    section:has(article) {
+        grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 003 */
+    article h2 + img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Moviles (768px) */
+@media (max-width: 768px) {
+
+    /* Especificidad: 003 */
     header nav a {
         padding: 0.5em 1em;
         display: inline-block;
     }
 
+    /* Especificidad: 002 */
     section:has(article) {
-        grid-template-columns: 1fr; /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr)*/
+        grid-template-columns: 1fr; /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr) */
     }
 
-    /* Ocultar las migas de pan en moviles*/
-    header + nav[aria-label="migas"] {
-        display: none; /* ADVERTENCIA: redefinicion de la propiedad con valor original block*/
+    /* Especificidad: 012 */
+    div:has(search) {
+        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original row para móviles */
+    }
+}
+
+@media (max-width: 600px) {
+    /* Especificidad: 003 */
+    main > section > div {
+        height: 400px; /* ADVERTENCIA: redefinición de la propiedad con valor original 500px */
     }
 }
