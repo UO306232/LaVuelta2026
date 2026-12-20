@@ -119,12 +119,18 @@ class Equipo {
         this.alineacion.forEach(ciclista => {
             const articulo = document.createElement("article");
 
+            const imagen = document.createElement("img");
+            imagen.src = "multimedia/ciclista_icon.png";
+            imagen.alt = "Imagen de un ciclista";
+            imagen.classList.add("imagen-ciclista");
+
             const h4 = document.createElement("h4");
             h4.textContent = "Dorsal " + ciclista.getDorsal() + ": " + ciclista.getNombreCompleto();
 
             const pInfo = document.createElement("p");
             pInfo.textContent = "Nacimiento y país: " + ciclista.getInformacionAdicional();
 
+            articulo.appendChild(imagen);
             articulo.appendChild(h4);
             articulo.appendChild(pInfo);
             seccionAlineacion.appendChild(articulo);
