@@ -20,6 +20,7 @@ body {
         "migas"
         "contenido"
         "pie";
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr auto;
 }
 
@@ -35,6 +36,13 @@ header {
 /* Especificidad: 001 */
 main {
     grid-area: contenido;
+}
+
+/* Especificidad: 002 */
+main a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 /* Especificidad: 001 */
