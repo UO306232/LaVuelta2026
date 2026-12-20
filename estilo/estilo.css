@@ -4,9 +4,9 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos:                  */
-/*  Correo electrónico (uniovi):         */
-/*  Grupo de laboratorio:                */
+/*  Nombre y Apellidos: Diego Hevia Costales*/
+/*  Correo electrónico (uniovi): UO306232*/
+/*  Grupo de laboratorio: 2              */
 /* ***************************************/
 
 /* -------------------------------------------------------------------
@@ -36,7 +36,7 @@ body {
     color: var(--color-negro);
 }
 
-/* Especificidad: 001 */
+/* Especificidad: 001, 001 */
 header, footer {
     background-color: var(--color-principal);
     color: var(--color-secundario);
@@ -57,7 +57,7 @@ header nav a[aria-current="page"] {
     border-radius: 4px;
 }
 
-/* Especificidad: 022 */
+/* Especificidad: 014 */
 div:has(search) + nav[aria-label="migas"] ol {
     list-style: none;
     font-size: 0.85em;
@@ -65,17 +65,17 @@ div:has(search) + nav[aria-label="migas"] ol {
     margin: 0.5em 0;
 }
 
-/* Especificidad: 023 */
+/* Especificidad: 015 */
 div:has(search) + nav[aria-label="migas"] ol > li {
     display: inline;
     margin-right: 0.3em;
 }
-/* Especificidad: 034 */
+/* Especificidad: 025 */
 div:has(search) + nav[aria-label="migas"] ol > li:last-child {
     font-weight: bold;
 }
 
-/* Especificidad: 024 */
+/* Especificidad: 016 */
 div:has(search) + nav[aria-label="migas"] ol > li a {
     color: var(--color-principal); /* ADVERTENCIA: color de fondo heredado de body --color-blanco*/
     text-decoration: none;

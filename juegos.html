@@ -64,29 +64,70 @@
     <fieldset>
         <legend>Etapa 11: Cartagena a Lorca</legend>
         
+        <p>
         <label for="num_etapa">1. ¿Qué número de etapa es?</label>
         <input type="number" id="num_etapa" name="numero-etapa" min="1" max="21" />
+        </p>
 
+        <p>
         <label for="fecha_etapa">2. Selecciona la fecha de celebración de la etapa:</label>
         <input type="date" id="fecha_etapa" name="fecha" min="2026-01-01" max="2026-12-31" />
+        </p>
 
+        <p>
         <label for="salida_etapa">3. Selecciona la ciudad o lugar de salida:</label>
         <select id="salida_etapa" name="salida">
             <option value="">Selecciona una opción</option>
+            <option value="Monaco">Monaco</option>
+            <option value="Gruissan - Aude">Gruissan - Aude</option>
+            <option value="Andorra la Vella">Andorra la Vella</option>
+            <option value="Falset . Costa Daurada">Falset . Costa Daurada</option>
+            <option value="Alcossebre">Alcossebre</option>
+            <option value="vall d'Alba">vall d'Alba</option>
+            <option value="Puçol">Puçol</option>
+            <option value="La Vila Joiosa/ Villajoyosa">La Vila Joiosa/ Villajoyosa</option>
+            <option value="Alcaraz">Alcaraz</option>
             <option value="Cartagena">Cartagena</option>
-            <option value="Lorca">Lorca</option>
-            <option value="Barcelona">Barcelona</option>
-            <option value="Valencia">Valencia</option>
+            <option value="Vera">Vera</option>
+            <option value="Almuñécar">Almuñécar</option>
+            <option value="Jaén">Jaén</option>
+            <option value="Palma del Río">Palma del Río</option>
+            <option value="Cortegana">Cortegana</option>
+            <option value="Dos Hermanas">Dos Hermanas</option>
+            <option value="El Puerto de Santa María">El Puerto de Santa María</option>
+            <option value="Vélez-Málaga">Vélez-Málaga</option>
+            <option value="La Calahorra">La Calahorra</option>
+            <option value="Carrefour Granada">Carrefour Granada</option>
         </select>
+        </p>
 
+        <p>
         <label for="destino_etapa">4. Selecciona la ciudad o lugar de destino:</label>
         <select id="destino_etapa" name="destino">
             <option value="">Selecciona una opción</option>
-            <option value="Cartagena">Cartagena</option>
+            <option value="Monaco">Monaco</option>
+            <option value="Manosque">Manosque</option>
+            <option value="Font Romeu">Font Romeu</option>
+            <option value="Andorra la Vella">Andorra la Vella</option>
+            <option value="Roquetes. Terres de l'Ebre">Roquetes. Terres de l'Ebre</option>
+            <option value="Castelló">Castelló</option>
+            <option value="Aramón Valdelinares">Aramón Valdelinares</option>
+            <option value="Xeraco">Xeraco</option>
+            <option value="Alto de Aitana.Costa Blanca">Alto de Aitana.Costa Blanca</option>
+            <option value="Elche de la Sierra">Elche de la Sierra</option>
             <option value="Lorca">Lorca</option>
-            <option value="Granada">Granada</option>
+            <option value="Calar Alto">Calar Alto</option>
+            <option value="Loja">Loja</option>
+            <option value="Sierra de La Pandera">Sierra de La Pandera</option>
+            <option value="Córdoba">Córdoba</option>
+            <option value="La Rábida. Palos de la Frontera">La Rábida. Palos de la Frontera</option>
             <option value="Sevilla">Sevilla</option>
+            <option value="Jerez de la Frontera">Jerez de la Frontera</option>
+            <option value="Peñas Blancas. Estepona">Peñas Blancas. Estepona</option>
+            <option value="Collado del Alguacil">Collado del Alguacil</option>
+            <option value="Granada">Granada</option>
         </select>
+        </p>
 
         <fieldset>
             <legend>5. Selecciona el tipo de etapa:</legend>
@@ -99,27 +140,37 @@
 
         <fieldset>
             <legend>6. Indica los hitos presentes en la etapa:</legend>
-            <label><input type="radio" name="hitos" id="hito_puerto" value="puerto" /> Puerto de montaña</label>
-            <label><input type="radio" name="hitos" id="hito_especial" value="especial" /> Puerto categoría especial</label>
-            <label><input type="radio" name="hitos" id="hito_sprint" value="sprint" /> Sprint intermedio</label>
-            <label><input type="radio" name="hitos" id="hito_bonificado" value="bonificado" /> Sprint bonificado</label>
-            <label><input type="radio" name="hitos" id="hito_sin" value="sin_hitos" /> Sin hitos</label>
+            <label><input type="checkbox" name="hitos" id="hito_puerto" value="puerto" /> Puerto de montaña</label>
+            <label><input type="checkbox" name="hitos" id="hito_especial" value="especial" /> Puerto categoría especial</label>
+            <label><input type="checkbox" name="hitos" id="hito_sprint" value="sprint" /> Sprint intermedio</label>
+            <label><input type="checkbox" name="hitos" id="hito_bonificado" value="bonificado" /> Sprint bonificado</label>
+            <label><input type="checkbox" name="hitos" id="hito_sin" value="sin_hitos" /> Sin hitos</label>
         </fieldset>
 
+        <p>
         <label for="dificultad_etapa">7. Valora la dureza de la etapa (1 al 10):</label>
         <input type="range" id="dificultad_etapa" name="dureza" min="1" max="10" />
+        </p>
 
+        <p>
         <label for="longitud_etapa">8. Introduce la longitud de la etapa expresada en kilómetros:</label>
         <input type="number" id="longitud_etapa" name="longitud" step="0.1" />
+        </p>
 
+        <p>
         <label for="desnivel_etapa">9. Introduce el desnivel acumulado de la etapa (en metros):</label>
         <input type="number" id="desnivel_etapa" name="desnivel" />
+        </p>
 
+        <p>
         <label for="descripcion_etapa">10. Describe brevemente la etapa:</label>
         <textarea id="descripcion_etapa" name="descripcion" rows="4"></textarea>
+        </p>
 
+        <p>
         <label for="nombre_usuario">Nombre del participante:</label>
         <input type="text" id="nombre_usuario" name="usuario" />
+        </p>
 
         <button type="submit">Enviar respuestas</button>
     </fieldset>

@@ -12,19 +12,19 @@ $contenidoMain = $controlador->obtenerContenidoMain();
 <!DOCTYPE HTML>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"/>
     <title>LaVuelta2026: Administración</title>
 
-    <meta name="author" content="Diego Hevia Costales">
-    <meta name="description" content="Documento index del proyecto LaVuelta2026">
+    <meta name="author" content="Diego Hevia Costales"/>
+    <meta name="description" content="Documento index del proyecto LaVuelta2026"/>
     
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
     <!-- COMPROBAR 
           ENLACES -->
-    <link rel="icon" href="../multimedia/favicon.ico">
-    <link rel="stylesheet" type="text/css" href="../estilo/estilo.css">
-    <link rel="stylesheet" type="text/css" href="../estilo/layout.css">
+    <link rel="icon" href="../multimedia/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="../estilo/estilo.css"/>
+    <link rel="stylesheet" type="text/css" href="../estilo/layout.css"/>
 
     <script src="../js/buscador.js" defer></script>
     <script src="../js/menu.js" defer></script>
@@ -51,14 +51,6 @@ $contenidoMain = $controlador->obtenerContenidoMain();
     
 </header>
 
-<nav aria-label="migas">
-
-    <ol>
-        <li><a href="../index.html">Inicio</a></li>
-        <li aria-current="page">Admin</li>
-    </ol>
-    
-</nav>
 <div>
     <!-- Herramientas -->
     <search aria-label="Buscador">
@@ -74,6 +66,16 @@ $contenidoMain = $controlador->obtenerContenidoMain();
     </a>
 
 </div>
+
+<nav aria-label="migas">
+
+    <ol>
+        <li><a href="../index.html">Inicio</a></li>
+        <li>&gt;&gt;</li>
+        <li aria-current="page">Admin</li>
+    </ol>
+    
+</nav>
 
 <main>
 

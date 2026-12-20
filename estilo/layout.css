@@ -4,9 +4,9 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos:                  */
-/*  Correo electrónico (uniovi):         */
-/*  Grupo de laboratorio:                */
+/*  Nombre y Apellidos: Diego Hevia Costales*/
+/*  Correo electrónico (uniovi): UO306232*/
+/*  Grupo de laboratorio: 2              */
 /* ***************************************/
 
 /* Especificidad: 001 */
@@ -54,19 +54,17 @@ footer {
     padding: 1em 0;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 013 */
 div:has(search) + nav[aria-label="migas"] {
     grid-area: migas;
 }
 
 /* Especificidad: 002 */
-form > fieldset {
+form > fieldset > p{
     display: flex;
     flex-direction: column;
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 1.5em;
-    gap: 0.8em;
+    margin: 0;
+    gap: 0.3em;
 }
 
 /* Especificidad: 003 */
@@ -135,7 +133,7 @@ header > button {
     display: none;
 }
 
-/* Especificidad: 001 */
+/* Especificidad: 001, 001, 001, 001, 001, 001 */
 img, video, audio, textarea, input, select {
     max-width: 100%;
     box-sizing: border-box;
@@ -163,7 +161,7 @@ search {
     border: 1px solid black;
 }
 
-/* Especificidad: 012 */
+/* Especificidad: 002 */
 div:has(search) {
     grid-area: herramientas;
     display: flex;
@@ -176,11 +174,18 @@ main > section > div {
     width: 100%;
 }
 
+/* Especificidad: 001 */
+.imagen-ciclista {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Media Queries para adaptabilidad */
 
 /* Tablets (1024px) */
 @media (max-width: 1024px) {
-    /* Especificidad: 001 */
+    /* Especificidad: 001, 002 */
     header,
     div:has(search) {
         flex-direction: column;
@@ -194,7 +199,7 @@ main > section > div {
 
     /* Especificidad: 002 */
     header nav {
-        display: none; /* ADVERTENCIA: redefinicion de la propiedad con valor original flex */
+        display: none;
     }
 
     /* Especificidad: 012 */
@@ -230,11 +235,6 @@ main > section > div {
     /* Especificidad: 002 */
     section:has(article) {
         grid-template-columns: 1fr; /* ADVERTENCIA: redefinicion de la propiedad con valor original repeat(4, 1fr) */
-    }
-
-    /* Especificidad: 012 */
-    div:has(search) {
-        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original row para móviles */
     }
 }
 

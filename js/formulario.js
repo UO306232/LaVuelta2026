@@ -57,8 +57,8 @@ class Formulario {
             this.puntuacion++;
         }
 
-        const hitos = form.querySelector('input[name="hitos"]:checked');
-        if (hitos && hitos.value === "sprint") {
+        const hitoSprint = form.querySelector('input[name="hitos"][value="sprint"]:checked');
+        if (hitoSprint) {
             this.puntuacion++;
         }
 

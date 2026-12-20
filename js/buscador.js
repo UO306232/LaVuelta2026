@@ -65,6 +65,15 @@ class Buscador {
                     return marca;
                 }));
             });
+
+            const primeraCoincidencia = document.querySelector("mark");
+
+            if (primeraCoincidencia) {
+                primeraCoincidencia.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
         }
     }
 }

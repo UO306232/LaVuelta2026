@@ -13,13 +13,9 @@
 
         <longitudEtapa distance="153.8" measure="Km"/>
 
-        <fechaEtapa>
-            2026-09-02
-        </fechaEtapa>
+        <fechaEtapa>2026-09-02</fechaEtapa>
 
-        <tiempoGanador>
-            PT3H17M16S
-        </tiempoGanador>
+        <tiempoGanador>PT3H17M16S</tiempoGanador>
 
         <velocidadMediaGanador speed="46.77" measure="Km/h"/>
 
