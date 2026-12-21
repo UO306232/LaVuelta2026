@@ -60,11 +60,13 @@ class ControladorClasificaciones
 
         foreach ($secciones as $subtitulo => $contenidoPre) {
             $textoSeguro = htmlspecialchars($contenidoPre);
-            $html .= "<section>\n"
-                   . "    <h3>$subtitulo</h3>\n"
-                   . "    <pre>$textoSeguro</pre>\n"
-                   . "    <p><a href=\"#top\">Volver arriba</a></p>\n"
-                   . "</section>\n";
+            $html .=  "<section>\n"
+                    . "    <h3>$subtitulo</h3>\n"
+                    . "    <div class=\"tabla-scroll\">\n"
+                    . "        <pre>$textoSeguro</pre>\n"
+                    . "    </div>\n"
+                    . "    <p><a href=\"#top\">Volver arriba</a></p>\n"
+                    . "</section>\n";
         }
 
         return $html;
